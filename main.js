@@ -77,19 +77,15 @@
   });
 
   /* ── Popup система ────────────────────────────────────── */
-  function getScrollbarWidth() {
-    return window.innerWidth - document.documentElement.clientWidth;
-  }
-
+  /* Блокировка скролла: scrollbar-gutter: stable на html (см. styles.css)
+     резервирует место под скроллбар, поэтому при overflow:hidden
+     контент не сдвигается — JS-компенсация padding'ом не нужна. */
   function lockScroll() {
-    var sbw = getScrollbarWidth();
-    document.body.style.paddingRight = sbw + 'px';
-    document.body.classList.add('no-scroll');
+    document.documentElement.classList.add('no-scroll');
   }
 
   function unlockScroll() {
-    document.body.classList.remove('no-scroll');
-    document.body.style.paddingRight = '';
+    document.documentElement.classList.remove('no-scroll');
   }
 
   function openPopup(id) {
@@ -104,7 +100,7 @@
     if (!el) return;
     el.classList.remove('is-open');
     // Разблокируем только если больше нет открытых попапов
-    var anyOpen = document.querySelector('.popup-overlay.is-open, .qmodal-overlay.is-open');
+    var anyOpen = document.querySelector('.popup-overlay.is-open');
     if (!anyOpen) unlockScroll();
   }
 
@@ -132,14 +128,10 @@
   // Закрытие по Escape
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    qsa('.popup-overlay.is-open').forEach(function (overlay) {
-      overlay.classList.remove('is-open');
-    });
-    qsa('.qmodal-overlay.is-open').forEach(function (overlay) {
-      overlay.classList.remove('is-open');
-    });
-    document.body.classList.remove('no-scroll');
-    document.body.style.overflow = '';
+    var open = qsa('.popup-overlay.is-open');
+    if (!open.length) return;
+    open.forEach(function (overlay) { overlay.classList.remove('is-open'); });
+    unlockScroll();
   });
 
   /* ── Отправка попап-форм ──────────────────────────────── */
@@ -177,7 +169,7 @@
   /* ── Sticky header ────────────────────────────────────── */
   if (header) {
     window.addEventListener('scroll', function () {
-      header.classList.toggle('is-sticky', window.pageYOffset > 100);
+      header.classList.toggle('is-sticky', window.pageYOffset > 20);
     }, { passive: true });
   }
 
