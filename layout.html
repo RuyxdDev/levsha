@@ -865,9 +865,9 @@
           </div>
         </div>
         <div class="quiz__actions">
-          <button class="quiz__action-btn md-main-color-btn" onclick="openQuizModal('estimate')"><span>Получить точную смету</span></button>
-          <button class="quiz__action-btn md-main-color-btn" onclick="openQuizModal('project')"><span>Отправить проект</span></button>
-          <button class="quiz__action-btn quiz__action-outline" onclick="openQuizModal('visit')">Вызвать руководителя на бесплатный замер</button>
+          <button class="quiz__action-btn md-main-color-btn" onclick="openPopup('quiz-estimate')"><span>Получить точную смету</span></button>
+          <button class="quiz__action-btn md-main-color-btn" onclick="openPopup('quiz-project')"><span>Отправить проект</span></button>
+          <button class="quiz__action-btn quiz__action-outline" onclick="openPopup('quiz-visit')">Вызвать руководителя на бесплатный замер</button>
         </div>
       </div>
 
@@ -1321,6 +1321,64 @@
         </div>
     </div>
 </footer>
+
+<!-- ===== ПОПАПЫ КВИЗА ===== -->
+<div class="popup-overlay" id="popup-quiz-estimate" onclick="if(event.target===this)closePopup('quiz-estimate')">
+  <div class="qmodal">
+    <button class="qmodal__close" onclick="closePopup('quiz-estimate')">✕</button>
+    <h3 class="qmodal__title">Получить точную смету</h3>
+    <form class="qmodal__form" onsubmit="submitPopupForm(event,'quiz-estimate')">
+      <input type="hidden" name="form_type" value="estimate">
+      <input type="hidden" name="quiz_data" id="qd-estimate">
+      <div class="form-container qmodal__fields">
+        <input type="text" name="name" class="form-input" placeholder="Ваше имя" required>
+        <input type="text" name="phone" class="form-input" placeholder="Телефон" required>
+        <select name="contact_method" class="form-select"><option value="">Способ связи</option><option>WhatsApp</option><option>Telegram</option><option>Max</option><option>Звонок</option></select>
+        <textarea name="comment" class="form-input form-textarea" placeholder="Комментарий (необязательно)"></textarea>
+      </div>
+      <button type="submit" class="md-main-color-btn qmodal__submit"><span>Отправить заявку</span></button>
+    </form>
+  </div>
+</div>
+
+<div class="popup-overlay" id="popup-quiz-project" onclick="if(event.target===this)closePopup('quiz-project')">
+  <div class="qmodal">
+    <button class="qmodal__close" onclick="closePopup('quiz-project')">✕</button>
+    <h3 class="qmodal__title">Отправить проект</h3>
+    <form class="qmodal__form" onsubmit="submitPopupForm(event,'quiz-project')" enctype="multipart/form-data">
+      <input type="hidden" name="form_type" value="project">
+      <input type="hidden" name="quiz_data" id="qd-project">
+      <div class="form-container qmodal__fields">
+        <input type="text" name="name" class="form-input" placeholder="Ваше имя" required>
+        <input type="text" name="phone" class="form-input" placeholder="Телефон" required>
+        <select name="contact_method" class="form-select"><option value="">Способ связи</option><option>WhatsApp</option><option>Telegram</option><option>Звонок</option></select>
+        <label class="qmodal__file-wrap"><input type="file" name="project_file" accept=".pdf,.jpg,.png,.zip,.doc,.docx" id="file-input"><span class="qmodal__file-btn">📎 Прикрепить файл (PDF, JPG, PNG, ZIP, DOC)</span><span class="qmodal__file-name" id="file-name"></span></label>
+        <textarea name="comment" class="form-input form-textarea" placeholder="Комментарий (необязательно)"></textarea>
+      </div>
+      <button type="submit" class="md-main-color-btn qmodal__submit"><span>Отправить заявку</span></button>
+    </form>
+  </div>
+</div>
+
+<div class="popup-overlay" id="popup-quiz-visit" onclick="if(event.target===this)closePopup('quiz-visit')">
+  <div class="qmodal">
+    <button class="qmodal__close" onclick="closePopup('quiz-visit')">✕</button>
+    <h3 class="qmodal__title">Вызвать руководителя на бесплатный замер</h3>
+    <form class="qmodal__form" onsubmit="submitPopupForm(event,'quiz-visit')">
+      <input type="hidden" name="form_type" value="visit">
+      <input type="hidden" name="quiz_data" id="qd-visit">
+      <div class="form-container qmodal__fields">
+        <input type="text" name="name" class="form-input" placeholder="Ваше имя" required>
+        <input type="text" name="phone" class="form-input" placeholder="Телефон" required>
+        <select name="contact_method" class="form-select"><option value="">Способ связи</option><option>WhatsApp</option><option>Telegram</option><option>Звонок</option></select>
+        <input type="text" name="address" class="form-input" placeholder="Адрес объекта или район">
+        <input type="text" name="visit_time" class="form-input" placeholder="Удобное время связи">
+        <textarea name="comment" class="form-input form-textarea" placeholder="Комментарий (необязательно)"></textarea>
+      </div>
+      <button type="submit" class="md-main-color-btn qmodal__submit"><span>Отправить заявку</span></button>
+    </form>
+  </div>
+</div>
 
 <!-- ===== ПОПАП: СКАЧАТЬ ПРАЙС ===== -->
 <div class="popup-overlay" id="popup-price-popup">
