@@ -792,33 +792,13 @@ input:-webkit-autofill:focus {
 }
 .first__buttons-btn.shad { box-shadow: 0 8px 32px rgba(49,185,57,0.35); }
 
-/* fade-in-up placeholder (анимация будет в JS) */
-.fade-in-up { opacity: 1; }
-
-/* ----------------------------------------------------------
-   12. ХЛЕБНЫЕ КРОШКИ (устарело)
-   ---------------------------------------------------------- */
-.breadcrumbs {
-  padding-bottom: 40.1px;
-  height: 14.2px;
-  position: relative;
-  z-index: 10;
-  background: #f6f8f9;
+/* Fade-in-up анимация */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
 }
-.breadcrumbs__container {
-  display: flex;
-  align-items: stretch;
-  color: #dbdbdb;
-}
-.breadcrumbs a {
-  font-weight: 500;
-  font-size: 12.5px;
-  line-height: 14.2px;
-  letter-spacing: 0.04em;
-  color: #dbdbdb;
-}
-.breadcrumbs a:hover { text-decoration: underline; }
-#breadcrumbs { font-size: 12.5px; color: #dbdbdb; }
+.fade-in-up.is-visible { opacity: 1; transform: none; }
 
 /* ----------------------------------------------------------
    12. О КОМПАНИИ
@@ -911,18 +891,6 @@ input:-webkit-autofill:focus {
   letter-spacing: -0.01em;
 }
 
-.nnam {
-  position: relative;
-  background: #a2ad33;
-  color: #fff;
-  padding: 17.1px;
-  border-radius: 10px;
-  bottom: 119.8px;
-  right: -17.1px;
-  width: 342.4px;
-}
-.dir { font-size: 17.1px; }
-.dir2 { font-size: 24px; }
 
 /* ----------------------------------------------------------
    13. НАШИ ЦЕННОСТИ
@@ -1273,48 +1241,6 @@ input:-webkit-autofill:focus {
 }
 .reviews .slider-pagination { bottom: 14px; left: 140px; right: 0; justify-content: flex-start; }
 
-/* Старые стили (не используются в новой структуре) */
-.reviews__bg { display: none; }
-.reviews__container { display: none; }
-.reviews__video-slider {
-  width: 579.6px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.reviews__video-slider .video-slider__container { width: 579.6px; height: 445.8px; margin-bottom: 84.7px; }
-.reviews__video-slider .swiper-container { width: 579.6px; height: 100%; border-radius: var(--brad-regular); }
-.reviews__video-slider .swiper-container .swiper-slide { width: 579.6px; height: 100%; border-radius: var(--brad-regular); }
-.reviews__video-slider .slider-btn { background-color: transparent; border: 1px solid #fff; box-shadow: none; }
-.reviews__video-slider .slider-btn.slider-prev-btn { left: 29.4px; transform: translate(0%, -50%); }
-.reviews__video-slider .slider-btn.slider-next-btn { right: 29.4px; left: auto; transform: translate(0%, -50%); }
-.reviews__video-slider .video-slider__slide { position: relative; width: 579.6px; height: 100%; display: block; }
-.reviews__video-slider .video-slider__slide img { width: 100%; height: 100%; object-fit: cover; }
-.reviews__video-slider .video-slider__slide::after {
-  content: "";
-  position: absolute; width: 100%; height: 100%; top: 0; left: 0; right: 0; bottom: 0;
-  transition: 0.3s;
-  background: linear-gradient(0deg, rgba(0,0,0,0.3), rgba(0,0,0,0.3));
-}
-.reviews__video-slider .video-slider__slide .video {
-  width: 87.8px; height: 87.8px;
-  position: absolute; top: 50%; left: 50%;
-  z-index: 2;
-  transform: translate(-50%, -50%);
-  display: flex; align-items: center; justify-content: center;
-  background-color: var(--main-color);
-  border-radius: 50%;
-  transition: 0.3s;
-}
-.reviews__video-slider .video-slider__slide .video::before { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 50%; background-color: var(--main-color); z-index: -1; animation: video_pulse_big 2s linear infinite; }
-.reviews__video-slider .video-slider__slide .video::after { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 50%; background-color: var(--main-color); z-index: -1; animation: video_pulse_small 2s linear infinite; }
-.reviews__video-slider .video-slider__link { font-weight: 600; font-size: 14.2px; letter-spacing: 0.04em; color: var(--main-color); display: flex; align-items: center; }
-.reviews__video-slider .video-slider__link span { transition: 0.3s; margin-right: 8.9px; }
-.reviews__video-slider .video-slider__link img, .reviews__video-slider .video-slider__link svg { width: 16.9px; height: 16.9px; fill: var(--main-color); }
-.reviews__img-slider { width: 289.9px; }
-.reviews__img-slider .img-slider__container { width: 100%; height: 495px; }
-.reviews__img-slider .img-slider__container .swiper-container { height: 100%; border-radius: var(--brad-regular); }
-.reviews__img-slider .img-slider__slide img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ----------------------------------------------------------
    19. ПАРТНЁРЫ
@@ -2827,21 +2753,96 @@ img[src=""] { display: none; }
 
   /* --- Квиз --- */
   .calc-price { padding-top: 12.5vw; padding-bottom: 12.5vw; }
-  .calc-price__container { min-height: 60vw; }
-
-  /* --- Акции --- */
-  .promotions__slider .swiper-slide { width: 100%; }
-  .promotions__item { padding: 7.8125vw 6.25vw; }
-  .promotions__item .item-title { font-size: 5vw; }
-  .promotions__item .item-text { font-size: 3.4375vw; }
-  .promotions__item .item-btn { width: 60vw; height: 16vw; }
+  .quiz { padding: 8vw 6vw; border-radius: 4vw; }
+  .quiz__title { font-size: 5.5vw; margin-bottom: 6vw; }
+  .quiz__grid--4 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .quiz__grid--3 { grid-template-columns: 1fr; gap: 12px; }
+  .quiz__card-thumb { height: 22vw; }
+  .quiz__area-display { font-size: 14vw; }
+  .quiz__result-wrap { flex-direction: column; gap: 6vw; }
+  .quiz__actions { flex-direction: column; }
+  .quiz__action-btn, .quiz__action-outline { width: 100%; }
+  .quiz__btn-next, .quiz__btn-back { height: 14vw; }
 
   /* --- Контакты --- */
   .contacts { padding-top: 12.5vw; padding-bottom: 12.5vw; }
-  .contacts__container { padding: 7.8125vw 6.25vw; }
-  .contacts__info p { font-size: 3.75vw; }
-  .contacts__info a { font-size: 6.25vw; }
+  .contacts__title { font-size: 7vw; }
+  .contacts__list li { font-size: 3.75vw; }
+  .contacts__list a { font-size: 4vw; }
 
   /* --- О компании (плейсхолдер фото) --- */
   .about-company__img { min-height: 50vw; }
+}
+
+/* ==========================================================
+   НОВЫЕ ГЛОБАЛЬНЫЕ СТИЛИ
+   ========================================================== */
+
+/* Блокировка прокрутки при открытом попапе */
+body.no-scroll { overflow: hidden; }
+
+/* Sticky header */
+.header.is-sticky .header__top .wrapper {
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+}
+
+/* FAQ аккордеон */
+.questions__item {
+  cursor: pointer;
+  user-select: none;
+}
+.questions__item .item-content {
+  display: none;
+  padding-top: 12px;
+}
+.questions__item.is-open .item-content { display: block; }
+.questions__item .item-btn {
+  transition: transform 0.3s ease;
+}
+.questions__item.is-open .item-btn {
+  transform: rotate(45deg);
+}
+
+/* Попап-оверлей (переиспользует .qmodal/.qmodal__* стили) */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.popup-overlay.is-open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Сообщение об успехе в попапе */
+.popup-success {
+  text-align: center;
+  padding: 40px 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.popup-success__icon {
+  width: 64px; height: 64px;
+  background: var(--main-color);
+  color: #fff;
+  font-size: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.popup-success p {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-main-color);
 }
